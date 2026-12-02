@@ -158,6 +158,41 @@ blockquote cite{font-style:normal;font-size:14px;color:var(--ink-3)}
   .cl .k{grid-column:1/-1}
   .figure-num b{font-size:28px}
 }
+
+/* project cases */
+.proj-intro{color:var(--ink-2);margin:-20px 0 8px}
+.case{padding:34px 0 40px;border-top:1px solid var(--line)}
+.grp+.case{border-top:none;padding-top:6px}
+.case-meta{font:13px var(--mono);color:var(--ink-3);margin:0 0 6px}
+.case h4{font:500 26px/1.25 var(--serif);margin:0 0 18px;letter-spacing:-.01em}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.case.feat .case-grid{grid-template-columns:1fr}
+.case-text p{color:var(--ink-2);margin:0 0 18px}
+.case-text p b,.case-text b{color:var(--ink);font-weight:600}
+.flow{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;max-width:620px}
+.flow li{position:relative;display:grid;grid-template-columns:30px 1fr;column-gap:10px;align-items:center}
+.flow li+li::before{content:"→";position:absolute;left:-20px;top:4px;color:var(--accent);font-weight:700}
+.flow i{grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--bg);font:600 14px/30px var(--sans);font-style:normal;text-align:center}
+.flow li.hl i{background:#E3A33A}
+.flow b{font-size:16px}
+.flow small{font-size:13px;line-height:1.3;color:var(--ink-3)}
+.figs{display:flex;flex-wrap:wrap;gap:12px 36px;margin:0 0 14px}
+.figs div{display:flex;flex-direction:column;max-width:260px}
+.figs b{font:500 34px/1.1 var(--serif);color:var(--accent)!important}
+.figs span{font-size:14px;color:var(--ink-3)}
+.checks{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:6px 28px;font-size:15px}
+.checks li::before{content:"✓ ";color:var(--accent);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0!important}
+.chips span{font:12px var(--mono);border:1px solid var(--line);border-radius:20px;padding:3px 10px;color:var(--ink-2)}
+.case-imgs{display:grid;gap:14px}
+.case.feat .case-imgs.n2{grid-template-columns:1fr 1fr}
+.case-imgs figure{margin:0;position:relative}
+.case-imgs img{width:100%;height:auto;border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 18px rgba(0,0,0,.07);background:#fff}
+.case-imgs figcaption{font:italic 15px/1.4 var(--serif);color:var(--ink-3);margin-top:8px}
+.ba{position:absolute;top:-10px;right:12px;font:600 11px var(--mono);font-style:normal;letter-spacing:.06em;text-transform:uppercase;background:var(--accent);color:var(--bg);padding:3px 9px;border-radius:4px;z-index:1}
+.note{font-size:12px;color:var(--ink-3);margin:0}
+@media (max-width:860px){.case-grid,.case.feat .case-imgs.n2{grid-template-columns:1fr}}
+@media (max-width:560px){.flow{grid-template-columns:1fr;gap:12px}.flow li+li::before{content:"↓";left:8px;top:-16px}.figs b{font-size:28px}}
 </style>
 </head>
 <body>
@@ -341,28 +376,223 @@ blockquote cite{font-style:normal;font-size:14px;color:var(--ink-3)}
 
   <section id="built" class="w">
     <h2 class="sec"><span data-l="en">Projects</span><span data-l="fr">Projets</span></h2>
+    <p class="proj-intro"><span data-l="en">Each project with its steps, its numbers and a view of the tool I used.</span><span data-l="fr">Chaque projet avec ses étapes, ses chiffres et une vue de l'outil utilisé.</span></p>
     <h3 class="grp"><span data-l="en">Industrial engineering, performance and optimization</span><span data-l="fr">Génie industriel, performance et optimisation</span></h3>
-    <ul class="built">
-      <li><b data-l="en">Capacity analysis and line planning app</b><b data-l="fr">Application d'analyse capacitaire et de planification</b><span data-l="en">A Python/Excel app that calculates production capacity, defines the flows, updates the plant layout and plans the lines. A task of more than four working days now takes one person about 20 minutes, and the plant uses it.</span><span data-l="fr">Une application Python/Excel qui calcule les capacités de production, identifie les flux, met à jour le plan d'usine et planifie les lignes. Une tâche de plus de quatre jours se fait maintenant en environ 20 minutes par une personne, et l'usine l'utilise.</span></li>
-      <li><b data-l="en">Production line simulation and DMAIC</b><b data-l="fr">Simulation d'une ligne de production et DMAIC</b><span data-l="en">A 3D model of a production line with machine breakdowns and changing cycle times. Control charts and Pareto charts to find the bottleneck, then three scenarios compared on performance indicators.</span><span data-l="fr">Un modèle 3D d'une ligne avec pannes machines et temps de cycle variables. Cartes de contrôle et diagrammes de Pareto pour trouver le goulot, puis trois scénarios comparés selon les indicateurs de performance.</span></li>
-      <li><b data-l="en">Job-shop scheduling with fewer changeovers</b><b data-l="fr">Ordonnancement job-shop et changements de série</b><span data-l="en">A MILP model to schedule a multi-machine workshop where changeover times depend on the order of jobs. Gantt charts to compare before and after on service rate, average delay and changeover time.</span><span data-l="fr">Un modèle MILP pour ordonnancer un atelier multi-machines où les temps de changement dépendent de la séquence. Diagrammes de Gantt pour comparer avant/après : taux de service, retard moyen et temps de changement.</span></li>
-      <li><b data-l="en">Automated factory and OEE analysis</b><b data-l="fr">Usine automatisée et analyse du TRS</b><span data-l="en">A simulated factory with several machines and sensors, run by a PLC programmed in TIA Portal. From the PLC timestamps I calculated real cycle times, OEE and waiting times, then changed the program to cut the waiting.</span><span data-l="fr">Une usine simulée avec plusieurs machines et capteurs, pilotée par un automate programmé sous TIA Portal. À partir des horodatages, calcul des temps de cycle réels, du TRS et des attentes, puis optimisation pour réduire les attentes.</span></li>
-      <li><b data-l="en">Production processes in SAP S/4HANA</b><b data-l="fr">Processus industriels sous SAP S/4HANA</b><span data-l="en">Purchasing, sales and production in one ERP: master data, multi-level BOMs, routings with work centers, production orders and MRP. Training from Wynsys Academy, INSAT's partner, and a visit to the Gruner factory to see SAP on a real line.</span><span data-l="fr">Achats, ventes et production dans un ERP : données de base, nomenclatures multiniveaux, gammes et postes de charge, ordres de fabrication et MRP. Formation de Wynsys Academy, partenaire de l'INSAT, et visite de l'usine Gruner pour voir SAP sur une vraie ligne.</span></li>
-      <li><b data-l="en">Launch plan for an industrial project</b><b data-l="fr">Étude de lancement d'un projet industriel</b><span data-l="en">Project charter, stakeholder register and RACI matrix, a WBS, a five-year budget, a risk register, a quality plan and a follow-up dashboard.</span><span data-l="fr">Charte projet, registre des parties prenantes et matrice RACI, découpage WBS, budget sur cinq ans, registre des risques, plan qualité et tableau de bord de suivi.</span></li>
-    </ul>
+    <article class="case feat">
+      <p class="case-meta">2026 · Autoliv, El Fahs</p>
+      <h4><span data-l="en">From an Excel file to an app</span><span data-l="fr">D'un fichier Excel à une application</span></h4>
+      <div class="case-grid">
+        <div class="case-text">
+          <p data-l="en">For every <b>new product</b>, several departments redid the same analysis by hand: group the products into <b>families</b>, define the <b>flows</b>, assign the <b>equipment</b>, check the <b>capacity</b> and update the <b>plant layout</b>. I first structured the method in <b>Excel and VBA</b>, then automated it in a <b>Python / Streamlit</b> app in six steps. An LLM helped for the compatibility matrix, but every calculation stays in Python so the results are reliable.</p><p data-l="fr">À chaque <b>nouveau produit</b>, plusieurs services refaisaient la même analyse à la main : regrouper les produits en <b>familles</b>, définir les <b>flux</b>, affecter les <b>équipements</b>, vérifier la <b>capacité</b> et mettre à jour le <b>plan d'usine</b>. J'ai d'abord structuré la méthode sous <b>Excel et VBA</b>, puis je l'ai automatisée dans une application <b>Python / Streamlit</b> en six étapes. Un LLM a aidé pour la matrice de compatibilité, mais tous les calculs restent en Python pour des résultats fiables.</p>
+          <ol class="flow"><li><i>1</i><b><span data-l="en">Structure</span><span data-l="fr">Structurer</span></b><small>Excel, VBA</small></li><li><i>2</i><b><span data-l="en">Automate</span><span data-l="fr">Automatiser</span></b><small>Python, Streamlit</small></li><li><i>3</i><b><span data-l="en">Assist</span><span data-l="fr">Assister</span></b><small>LLM: compatibility</small></li></ol>
+          <div class="figs"><div><b>4+ days</b><span data-l="en">a team from several departments</span><span data-l="fr">une équipe de plusieurs services</span></div><div><b>20 min</b><span data-l="en">one person, with the app</span><span data-l="fr">une personne, avec l'appli</span></div><div><b>126</b><span data-l="en">product variants handled</span><span data-l="fr">variantes traitées</span></div></div>
+          <ul class="checks"><li><span data-l="en">Adopted on site, teams trained</span><span data-l="fr">Adoptée sur le site, équipes formées</span></li><li><span data-l="en">Asked for by a 2nd plant</span><span data-l="fr">Demandée par une 2e usine</span></li></ul>
+          <p class="chips"><span>Excel</span><span>VBA</span><span>Python</span><span>Streamlit</span></p>
+        </div>
+        <div class="case-imgs n2">
+          <figure><em class="ba"><span data-l="en">Before</span><span data-l="fr">Avant</span></em><img src="img/proj/excel.svg" alt="Before: the analysis filled in by hand." loading="lazy"><figcaption><span data-l="en">Before: the analysis filled in by hand.</span><span data-l="fr">Avant : l'analyse remplie à la main.</span></figcaption></figure>
+          <figure><em class="ba"><span data-l="en">After</span><span data-l="fr">Après</span></em><img src="img/proj/streamlit.svg" alt="After: the six-step app, load per line under 85%." loading="lazy"><figcaption><span data-l="en">After: the six-step app, load per line under 85%.</span><span data-l="fr">Après : l'appli en six étapes, charge par ligne sous 85 %.</span></figcaption></figure>
+          <p class="note"><span data-l="en">Redrawn view of the tool, example data.</span><span data-l="fr">Vue redessinée de l'outil, données d'exemple.</span></p>
+        </div>
+      </div>
+    </article>
+    <article class="case feat">
+      <p class="case-meta">2026 · INSAT</p>
+      <h4><span data-l="en">Job-shop scheduling: from FIFO to an optimal plan</span><span data-l="fr">Ordonnancement : de la règle FIFO à un planning optimal</span></h4>
+      <div class="case-grid">
+        <div class="case-text">
+          <p data-l="en">A workshop case with <b>3 machines, 8 jobs and 3 product families</b>, where the <b>changeover time depends on the order</b> (going from A to B does not cost the same as B to A). I first simulated it in <b>AnyLogic</b> with the <b>FIFO</b> rule as a reference. Then I wrote a <b>MILP</b> model in <b>PuLP</b>, with binary variables for the job order on each machine and the goal of <b>minimizing total delay</b>. The <b>CBC</b> solver finds the optimal plan, which I tested back in AnyLogic.</p><p data-l="fr">Un cas d'atelier avec <b>3 machines, 8 jobs et 3 familles</b>, où le <b>temps de changement dépend de l'ordre</b> (passer de A à B ne coûte pas autant que de B à A). Je l'ai d'abord simulé dans <b>AnyLogic</b> avec la règle <b>FIFO</b> comme référence. Puis j'ai écrit un modèle <b>MILP</b> avec <b>PuLP</b> : des variables binaires pour l'ordre des jobs sur chaque machine et l'objectif de <b>minimiser le retard total</b>. Le solveur <b>CBC</b> trouve le planning optimal, que j'ai retesté dans AnyLogic.</p>
+          <ol class="flow"><li><i>1</i><b><span data-l="en">Simulate</span><span data-l="fr">Simuler</span></b><small>AnyLogic, FIFO</small></li><li><i>2</i><b><span data-l="en">Optimize</span><span data-l="fr">Optimiser</span></b><small>MILP: PuLP + CBC</small></li><li><i>3</i><b><span data-l="en">Validate</span><span data-l="fr">Valider</span></b><small>back in AnyLogic</small></li></ol>
+          <div class="figs"><div><b>12% → 88%</b><span data-l="en">orders on time</span><span data-l="fr">commandes à l'heure</span></div><div><b>−35%</b><span data-l="en">changeover time (112 → 72 min)</span><span data-l="fr">temps de changement (112 → 72 min)</span></div><div><b>< 2 s</b><span data-l="en">to find the optimal plan</span><span data-l="fr">pour trouver le planning optimal</span></div></div>
+          <ul class="checks"><li><span data-l="en">Average delay 10 → 0.3 min</span><span data-l="fr">Retard moyen 10 → 0,3 min</span></li><li><span data-l="en">Makespan 109 → 97 min</span><span data-l="fr">Makespan 109 → 97 min</span></li></ul>
+          <p class="chips"><span>AnyLogic</span><span>Python</span><span>PuLP</span><span>CBC</span></p>
+        </div>
+        <div class="case-imgs n2">
+          <figure><em class="ba"><span data-l="en">Before</span><span data-l="fr">Avant</span></em><img src="img/proj/anylogic_fifo.svg" alt="The AnyLogic model, queues set to FIFO." loading="lazy"><figcaption><span data-l="en">The AnyLogic model, queues set to FIFO.</span><span data-l="fr">Le modèle AnyLogic, files réglées en FIFO.</span></figcaption></figure>
+          <figure><em class="ba"><span data-l="en">After</span><span data-l="fr">Après</span></em><img src="img/proj/anylogic_results.svg" alt="FIFO vs MILP in the same simulation." loading="lazy"><figcaption><span data-l="en">FIFO vs MILP in the same simulation.</span><span data-l="fr">FIFO contre MILP dans la même simulation.</span></figcaption></figure>
+          <p class="note"><span data-l="en">Redrawn view of the tool, example data.</span><span data-l="fr">Vue redessinée de l'outil, données d'exemple.</span></p>
+        </div>
+      </div>
+    </article>
+    <article class="case">
+      <p class="case-meta">2026 · INSAT</p>
+      <h4><span data-l="en">Production line simulation and DMAIC</span><span data-l="fr">Simulation d'une ligne de production et DMAIC</span></h4>
+      <div class="case-grid">
+        <div class="case-text">
+          <p data-l="en">A <b>3D model</b> of a production line with <b>machine breakdowns</b>, changing <b>cycle times</b> and disturbances that spread down the line. I followed the <b>DMAIC</b> method: <b>control charts</b> and a <b>Pareto chart</b> to find the <b>bottleneck</b>, then <b>three scenarios</b> compared on the performance indicators.</p><p data-l="fr">Un <b>modèle 3D</b> d'une ligne de production avec <b>pannes machines</b>, <b>temps de cycle</b> variables et perturbations qui se propagent. J'ai suivi la démarche <b>DMAIC</b> : <b>cartes de contrôle</b> et <b>diagramme de Pareto</b> pour trouver le <b>goulot</b>, puis <b>trois scénarios</b> comparés selon les indicateurs de performance.</p>
+          <ol class="flow"><li><i>1</i><b><span data-l="en">Measure</span><span data-l="fr">Mesurer</span></b><small>control charts</small></li><li><i>2</i><b><span data-l="en">Analyze</span><span data-l="fr">Analyser</span></b><small>Pareto, bottleneck</small></li><li><i>3</i><b><span data-l="en">Improve</span><span data-l="fr">Améliorer</span></b><small>3 scenarios</small></li></ol>
+          <div class="figs"><div><b>5</b><span data-l="en">DMAIC phases</span><span data-l="fr">phases DMAIC</span></div><div><b>3</b><span data-l="en">scenarios compared</span><span data-l="fr">scénarios comparés</span></div></div>
+          <p class="chips"><span>AnyLogic</span><span>DMAIC</span></p>
+        </div>
+        <div class="case-imgs n1">
+          <figure><img src="img/proj/anylogic_dmaic.svg" alt="Bottleneck in red, Pareto of stops and the 3 scenarios." loading="lazy"><figcaption><span data-l="en">Bottleneck in red, Pareto of stops and the 3 scenarios.</span><span data-l="fr">Goulot en rouge, Pareto des arrêts et les 3 scénarios.</span></figcaption></figure>
+          <p class="note"><span data-l="en">Redrawn view of the tool, example data.</span><span data-l="fr">Vue redessinée de l'outil, données d'exemple.</span></p>
+        </div>
+      </div>
+    </article>
+    <article class="case">
+      <p class="case-meta">2026 · INSAT</p>
+      <h4><span data-l="en">Automated factory and OEE analysis</span><span data-l="fr">Usine automatisée et analyse du TRS</span></h4>
+      <div class="case-grid">
+        <div class="case-text">
+          <p data-l="en">A simulated factory with several <b>machines and sensors</b>, run by a <b>Siemens PLC</b> I programmed in <b>TIA Portal</b>. From the PLC <b>timestamps</b>, I calculated the real <b>cycle times</b>, the <b>OEE</b> and the <b>waiting times</b>, then changed the program to <b>cut the waiting</b>.</p><p data-l="fr">Une usine simulée avec plusieurs <b>machines et capteurs</b>, pilotée par un <b>automate Siemens</b> que j'ai programmé sous <b>TIA Portal</b>. À partir des <b>horodatages</b> de l'automate, j'ai calculé les <b>temps de cycle</b> réels, le <b>TRS</b> et les <b>temps d'attente</b>, puis j'ai modifié le programme pour <b>réduire les attentes</b>.</p>
+          <ol class="flow"><li><i>1</i><b><span data-l="en">Program</span><span data-l="fr">Programmer</span></b><small>TIA Portal, Ladder</small></li><li><i>2</i><b><span data-l="en">Measure</span><span data-l="fr">Mesurer</span></b><small>PLC timestamps</small></li><li><i>3</i><b><span data-l="en">Improve</span><span data-l="fr">Améliorer</span></b><small>less waiting</small></li></ol>
+          <div class="figs"><div><b>OEE</b><span data-l="en">availability × performance × quality</span><span data-l="fr">disponibilité × performance × qualité</span></div></div>
+          <p class="chips"><span>TIA Portal</span><span>Factory I/O</span><span>Ladder</span></p>
+        </div>
+        <div class="case-imgs n1">
+          <figure><img src="img/proj/tia.svg" alt="Ladder networks for cycle time and part count." loading="lazy"><figcaption><span data-l="en">Ladder networks for cycle time and part count.</span><span data-l="fr">Réseaux Ladder pour le temps de cycle et le comptage.</span></figcaption></figure>
+          <p class="note"><span data-l="en">Redrawn view of the tool, example data.</span><span data-l="fr">Vue redessinée de l'outil, données d'exemple.</span></p>
+        </div>
+      </div>
+    </article>
+    <article class="case">
+      <p class="case-meta">2024 · INSAT · Wynsys Academy</p>
+      <h4><span data-l="en">Production processes in SAP S/4HANA</span><span data-l="fr">Processus industriels sous SAP S/4HANA</span></h4>
+      <div class="case-grid">
+        <div class="case-text">
+          <p data-l="en"><b>Purchasing, sales and production</b> in one ERP: <b>master data</b>, <b>multi-level BOMs</b>, <b>routings</b> with their <b>work centers</b>, <b>production orders</b> and the <b>MRP</b> run. Training from Wynsys Academy, INSAT's partner, and a visit to the <b>Gruner</b> factory to see SAP on a real line.</p><p data-l="fr"><b>Achats, ventes et production</b> dans un ERP : <b>données de base</b>, <b>nomenclatures multiniveaux</b>, <b>gammes</b> et <b>postes de charge</b>, <b>ordres de fabrication</b> et calcul <b>MRP</b>. Formation de Wynsys Academy, partenaire de l'INSAT, et visite de l'usine <b>Gruner</b> pour voir SAP sur une vraie ligne.</p>
+          <ol class="flow"><li><i>1</i><b><span data-l="en">Master data</span><span data-l="fr">Données de base</span></b><small>BOMs, routings</small></li><li><i>2</i><b><span data-l="en">Plan</span><span data-l="fr">Planifier</span></b><small>MRP run</small></li><li><i>3</i><b><span data-l="en">Produce</span><span data-l="fr">Produire</span></b><small>production orders</small></li></ol>
+          <div class="figs"><div><b>3</b><span data-l="en">processes: purchasing, sales, production</span><span data-l="fr">processus : achats, ventes, production</span></div></div>
+          <p class="chips"><span>SAP S/4HANA</span><span>PP</span><span>MRP</span></p>
+        </div>
+        <div class="case-imgs n1">
+          <figure><img src="img/proj/sap.svg" alt="MD04: stock and requirements after the MRP run." loading="lazy"><figcaption><span data-l="en">MD04: stock and requirements after the MRP run.</span><span data-l="fr">MD04 : stocks et besoins après le calcul MRP.</span></figcaption></figure>
+          <p class="note"><span data-l="en">Redrawn view of the tool, example data.</span><span data-l="fr">Vue redessinée de l'outil, données d'exemple.</span></p>
+        </div>
+      </div>
+    </article>
+    <article class="case">
+      <p class="case-meta">2025 · INSAT</p>
+      <h4><span data-l="en">Launch plan for an industrial project</span><span data-l="fr">Étude de lancement d'un projet industriel</span></h4>
+      <div class="case-grid">
+        <div class="case-text">
+          <p data-l="en">I structured the launch of an industrial project from start to finish: the <b>project charter</b>, the <b>stakeholder register</b> and the <b>RACI matrix</b>, a <b>WBS</b>, a <b>five-year budget</b>, a <b>risk register</b>, a <b>quality plan</b> and a <b>follow-up dashboard</b>.</p><p data-l="fr">J'ai structuré le lancement d'un projet industriel de bout en bout : <b>charte projet</b>, <b>registre des parties prenantes</b> et <b>matrice RACI</b>, <b>WBS</b>, <b>budget sur cinq ans</b>, <b>registre des risques</b>, <b>plan qualité</b> et <b>tableau de bord de suivi</b>.</p>
+          <ol class="flow"><li><i>1</i><b><span data-l="en">Frame</span><span data-l="fr">Cadrer</span></b><small>charter, RACI</small></li><li><i>2</i><b><span data-l="en">Plan</span><span data-l="fr">Planifier</span></b><small>WBS, budget</small></li><li><i>3</i><b><span data-l="en">Secure</span><span data-l="fr">Sécuriser</span></b><small>risks, quality</small></li></ol>
+          <div class="figs"><div><b>5 years</b><span data-l="en">budget planned</span><span data-l="fr">de budget planifié</span></div><div><b>8</b><span data-l="en">project documents</span><span data-l="fr">documents projet</span></div></div>
+          <p class="chips"><span>WBS</span><span>RACI</span><span>Gantt</span></p>
+        </div>
+        <div class="case-imgs n1">
+          <figure><img src="img/proj/launch.svg" alt="WBS planning and RACI matrix." loading="lazy"><figcaption><span data-l="en">WBS planning and RACI matrix.</span><span data-l="fr">Planning WBS et matrice RACI.</span></figcaption></figure>
+          <p class="note"><span data-l="en">Redrawn view of the tool, example data.</span><span data-l="fr">Vue redessinée de l'outil, données d'exemple.</span></p>
+        </div>
+      </div>
+    </article>
     <h3 class="grp"><span data-l="en">AI, computer vision and digitalization</span><span data-l="fr">IA, vision par ordinateur et digitalisation</span></h3>
-    <ul class="built">
-      <li><b data-l="en">Sorting good and defective cast parts</b><b data-l="fr">Classification de pièces conformes et défectueuses</b><span data-l="en">Images of cast parts classified as good or defective with MobileNetV2 (transfer learning and fine-tuning). The decision threshold is set by the cost of a false reject versus a missed defect.</span><span data-l="fr">Des images de pièces de fonderie classées conformes ou défectueuses avec MobileNetV2 (transfert d'apprentissage et fine-tuning). Le seuil de décision est choisi selon le coût d'un faux rejet et d'un défaut non détecté.</span></li>
-      <li><b data-l="en">Surface defect segmentation with synthetic data</b><b data-l="fr">Segmentation de défauts avec données synthétiques</b><span data-l="en">Only 356 of 3,335 images had defects, so I trained a U-Net on patches and added synthetic defects made by inpainting. Then I compared results with and without them on the same real test set.</span><span data-l="fr">Seulement 356 images défectueuses sur 3 335 : U-Net entraîné par patches, avec des défauts synthétiques générés par inpainting. Puis comparaison avec et sans ces données sur le même test réel.</span></li>
-      <li><b data-l="en">Embedded vision for quality control</b><b data-l="fr">Contrôle qualité par vision embarquée</b><span data-l="en">A camera on a Raspberry Pi 5 that sorts products, checks labels and reads dates with OCR. Python, OpenCV.</span><span data-l="fr">Une caméra sur Raspberry Pi 5 qui trie les produits, vérifie les étiquettes et lit les dates par OCR. Python, OpenCV.</span></li>
-      <li><b data-l="en">VoltMind, AI for circuit design</b><b data-l="fr">VoltMind, IA pour la conception de circuits</b><span data-l="en">A multi-agent system that turns a need written in plain words into circuit schematics, simulations and reports. My part was the AI and RAG search: hybrid search (Qdrant, MPNet, BM25) and reranking with MiniLM.</span><span data-l="fr">Un système multi-agents qui transforme un besoin écrit en langage courant en schémas, simulations et rapports. Ma partie : l'IA et la recherche RAG (Qdrant, MPNet, BM25) avec reclassement par MiniLM.</span></li>
-      <li><b data-l="en">Spark, a STEM guidance app</b><b data-l="fr">Spark, application d'orientation STEM</b><span data-l="en">A mobile app that helps high-school students discover science and tech fields, built around eight STEM areas. I built several parts, including the game for one area.</span><span data-l="fr">Une application mobile qui aide les lycéens à découvrir les filières scientifiques et techniques, en huit sphères STEM. J'ai développé plusieurs composants, dont l'expérience gamifiée d'une sphère.</span></li>
-    </ul>
+    <article class="case feat">
+      <p class="case-meta">2026 · IEEE WIE INSAT</p>
+      <h4><span data-l="en">VoltMind: from one sentence to a simulated circuit</span><span data-l="fr">VoltMind : d'une phrase à un circuit simulé</span></h4>
+      <div class="case-grid">
+        <div class="case-text">
+          <p data-l="en">You describe a circuit in <b>one sentence</b>, and <b>four AI agents</b> do the work: one improves the question, one writes the <b>PySpice</b> code, one draws the <b>schematic</b> and one analyzes the <b>simulation</b>. <b>My part was the AI and RAG search</b> (step 2): <b>BM25</b> for exact words, <b>Qdrant</b> with <b>MPNet</b> for meaning, then <b>MiniLM</b> reranking. The agents get the right context, and the model makes fewer mistakes.</p><p data-l="fr">On décrit un circuit en <b>une phrase</b>, et <b>quatre agents IA</b> font le travail : l'un améliore la question, un autre écrit le code <b>PySpice</b>, un autre dessine le <b>schéma</b> et le dernier analyse la <b>simulation</b>. <b>Ma partie : l'IA et la recherche RAG</b> (étape 2) : <b>BM25</b> pour les mots exacts, <b>Qdrant</b> avec <b>MPNet</b> pour le sens, puis un reclassement <b>MiniLM</b>. Les agents reçoivent le bon contexte et le modèle se trompe moins.</p>
+          <ol class="flow"><li><i>1</i><b><span data-l="en">Understand</span><span data-l="fr">Comprendre</span></b><small>QueryEnhancerAgent</small></li><li class="hl"><i>2</i><b><span data-l="en">Retrieve</span><span data-l="fr">Retrouver</span></b><small>my hybrid RAG</small></li><li><i>3</i><b><span data-l="en">Generate</span><span data-l="fr">Générer</span></b><small>code, schematic, report</small></li></ol>
+          <div class="figs"><div><b>1 sentence</b><span data-l="en">a request in plain words</span><span data-l="fr">une demande en langage courant</span></div><div><b>4 agents</b><span data-l="en">working one after the other</span><span data-l="fr">qui travaillent à la suite</span></div><div><b>3 outputs</b><span data-l="en">PySpice code, schematic, report</span><span data-l="fr">code PySpice, schéma, rapport</span></div></div>
+          <p class="chips"><span>Python</span><span>FastAPI</span><span>LangChain</span><span>Qdrant</span><span>PySpice</span></p>
+        </div>
+        <div class="case-imgs n2">
+          <figure><em class="ba"><span data-l="en">Input</span><span data-l="fr">Entrée</span></em><img src="img/proj/voltmind_ui.svg" alt="Input: the request and the agents running." loading="lazy"><figcaption><span data-l="en">Input: the request and the agents running.</span><span data-l="fr">Entrée : la demande et les agents en cours.</span></figcaption></figure>
+          <figure><em class="ba"><span data-l="en">Output</span><span data-l="fr">Sortie</span></em><img src="img/proj/voltmind_out.svg" alt="Output: code, schematic and frequency response." loading="lazy"><figcaption><span data-l="en">Output: code, schematic and frequency response.</span><span data-l="fr">Sortie : code, schéma et réponse en fréquence.</span></figcaption></figure>
+          <p class="note"><span data-l="en">Redrawn view of the tool, example data.</span><span data-l="fr">Vue redessinée de l'outil, données d'exemple.</span></p>
+        </div>
+      </div>
+    </article>
+    <article class="case">
+      <p class="case-meta">2026 · INSAT</p>
+      <h4><span data-l="en">Sorting good and defective cast parts</span><span data-l="fr">Classification de pièces conformes et défectueuses</span></h4>
+      <div class="case-grid">
+        <div class="case-text">
+          <p data-l="en">Images of <b>cast parts</b> classified as <b>good or defective</b> with <b>MobileNetV2</b>, using <b>transfer learning</b> and <b>fine-tuning</b>, and evaluated with <b>precision, recall and AUC</b>. The <b>decision threshold</b> is not left at 0.5: I chose it from the <b>cost of a false reject</b> versus the <b>cost of a missed defect</b>.</p><p data-l="fr">Des images de <b>pièces de fonderie</b> classées <b>conformes ou défectueuses</b> avec <b>MobileNetV2</b>, par <b>transfert d'apprentissage</b> et <b>fine-tuning</b>, évaluées par <b>précision, rappel et AUC</b>. Le <b>seuil de décision</b> n'est pas laissé à 0,5 : je l'ai choisi selon le <b>coût d'un faux rejet</b> et celui d'un <b>défaut non détecté</b>.</p>
+          <ol class="flow"><li><i>1</i><b><span data-l="en">Train</span><span data-l="fr">Entraîner</span></b><small>transfer learning</small></li><li><i>2</i><b><span data-l="en">Evaluate</span><span data-l="fr">Évaluer</span></b><small>precision, recall, AUC</small></li><li><i>3</i><b><span data-l="en">Decide</span><span data-l="fr">Décider</span></b><small>cost-based threshold</small></li></ol>
+          <div class="figs"><div><b>2 costs</b><span data-l="en">false reject vs missed defect</span><span data-l="fr">faux rejet contre défaut manqué</span></div></div>
+          <p class="chips"><span>Python</span><span>TensorFlow</span><span>MobileNetV2</span></p>
+        </div>
+        <div class="case-imgs n1">
+          <figure><img src="img/proj/mobilenet.svg" alt="Predictions and the cost-based decision threshold." loading="lazy"><figcaption><span data-l="en">Predictions and the cost-based decision threshold.</span><span data-l="fr">Prédictions et seuil de décision selon le coût.</span></figcaption></figure>
+          <p class="note"><span data-l="en">Redrawn view of the tool, example data.</span><span data-l="fr">Vue redessinée de l'outil, données d'exemple.</span></p>
+        </div>
+      </div>
+    </article>
+    <article class="case">
+      <p class="case-meta">2026 · INSAT</p>
+      <h4><span data-l="en">Surface defect segmentation with synthetic data</span><span data-l="fr">Segmentation de défauts avec données synthétiques</span></h4>
+      <div class="case-grid">
+        <div class="case-text">
+          <p data-l="en">Only <b>356 of 3,335 images</b> had a defect, so the model saw very few examples. I trained a <b>U-Net on patches</b> and added <b>synthetic defects made by inpainting</b>. Then I compared results <b>with and without</b> them on the <b>same real test set</b>: <b>IoU</b>, average precision, <b>missed defects</b> and false rejects.</p><p data-l="fr">Seulement <b>356 images défectueuses sur 3 335</b> : le modèle voyait très peu d'exemples. J'ai entraîné un <b>U-Net par patches</b> et ajouté des <b>défauts synthétiques générés par inpainting</b>. Puis j'ai comparé les résultats <b>avec et sans</b> ces données sur le <b>même test réel</b> : <b>IoU</b>, précision moyenne, <b>défauts échappés</b> et faux rejets.</p>
+          <ol class="flow"><li><i>1</i><b><span data-l="en">Cut</span><span data-l="fr">Découper</span></b><small>image patches</small></li><li><i>2</i><b><span data-l="en">Augment</span><span data-l="fr">Augmenter</span></b><small>synthetic defects</small></li><li><i>3</i><b><span data-l="en">Compare</span><span data-l="fr">Comparer</span></b><small>same real test</small></li></ol>
+          <div class="figs"><div><b>356 / 3,335</b><span data-l="en">images with a defect (about 11%)</span><span data-l="fr">images avec défaut (environ 11 %)</span></div></div>
+          <p class="chips"><span>Python</span><span>U-Net</span><span>Inpainting</span></p>
+        </div>
+        <div class="case-imgs n1">
+          <figure><img src="img/proj/segmentation.svg" alt="Patch, predicted mask and a synthetic defect." loading="lazy"><figcaption><span data-l="en">Patch, predicted mask and a synthetic defect.</span><span data-l="fr">Patch, masque prédit et défaut synthétique.</span></figcaption></figure>
+          <p class="note"><span data-l="en">Redrawn view of the tool, example data.</span><span data-l="fr">Vue redessinée de l'outil, données d'exemple.</span></p>
+        </div>
+      </div>
+    </article>
+    <article class="case">
+      <p class="case-meta">2026 · INSAT</p>
+      <h4><span data-l="en">Embedded vision for quality control</span><span data-l="fr">Contrôle qualité par vision embarquée</span></h4>
+      <div class="case-grid">
+        <div class="case-text">
+          <p data-l="en">A <b>camera on a Raspberry Pi 5</b> that does three visual checks on its own: <b>sorting the products</b>, checking that the <b>label is in place</b>, and <b>reading the date with OCR</b>.</p><p data-l="fr">Une <b>caméra sur Raspberry Pi 5</b> qui fait seule trois contrôles visuels : <b>trier les produits</b>, vérifier que <b>l'étiquette est bien placée</b> et <b>lire la date par OCR</b>.</p>
+          <ol class="flow"><li><i>1</i><b><span data-l="en">See</span><span data-l="fr">Voir</span></b><small>camera on Pi 5</small></li><li><i>2</i><b><span data-l="en">Check</span><span data-l="fr">Contrôler</span></b><small>sorting, label</small></li><li><i>3</i><b><span data-l="en">Read</span><span data-l="fr">Lire</span></b><small>OCR date</small></li></ol>
+          <div class="figs"><div><b>3</b><span data-l="en">checks in one station</span><span data-l="fr">contrôles en un poste</span></div></div>
+          <p class="chips"><span>Raspberry Pi 5</span><span>Python</span><span>OpenCV</span><span>OCR</span></p>
+        </div>
+        <div class="case-imgs n1">
+          <figure><img src="img/proj/vision.svg" alt="Live view with the three checks." loading="lazy"><figcaption><span data-l="en">Live view with the three checks.</span><span data-l="fr">Vue en direct avec les trois contrôles.</span></figcaption></figure>
+          <p class="note"><span data-l="en">Redrawn view of the tool, example data.</span><span data-l="fr">Vue redessinée de l'outil, données d'exemple.</span></p>
+        </div>
+      </div>
+    </article>
+    <article class="case">
+      <p class="case-meta">2026 · IEEE WIE INSAT</p>
+      <h4><span data-l="en">Spark, a STEM guidance app</span><span data-l="fr">Spark, application d'orientation STEM</span></h4>
+      <div class="case-grid">
+        <div class="case-text">
+          <p data-l="en">A mobile app that helps <b>high-school students</b> discover <b>science and tech fields</b>, built around <b>eight STEM spheres</b> with lessons, stories from engineers and <b>interactive challenges</b>. I built several parts, including the <b>game for one sphere</b>.</p><p data-l="fr">Une application mobile qui aide les <b>lycéens</b> à découvrir les <b>filières scientifiques et techniques</b>, autour de <b>huit sphères STEM</b> avec contenus, témoignages et <b>défis interactifs</b>. J'ai développé plusieurs composants, dont le <b>jeu d'une sphère</b>.</p>
+          <ol class="flow"><li><i>1</i><b><span data-l="en">Discover</span><span data-l="fr">Découvrir</span></b><small>8 spheres</small></li><li><i>2</i><b><span data-l="en">Learn</span><span data-l="fr">Apprendre</span></b><small>stories, lessons</small></li><li><i>3</i><b><span data-l="en">Play</span><span data-l="fr">Jouer</span></b><small>challenges</small></li></ol>
+          <div class="figs"><div><b>8</b><span data-l="en">STEM spheres</span><span data-l="fr">sphères STEM</span></div></div>
+          <p class="chips"><span>Mobile app</span></p>
+        </div>
+        <div class="case-imgs n1">
+          <figure><img src="img/proj/spark.svg" alt="The eight spheres and a challenge." loading="lazy"><figcaption><span data-l="en">The eight spheres and a challenge.</span><span data-l="fr">Les huit sphères et un défi.</span></figcaption></figure>
+          <p class="note"><span data-l="en">Redrawn view of the tool, example data.</span><span data-l="fr">Vue redessinée de l'outil, données d'exemple.</span></p>
+        </div>
+      </div>
+    </article>
     <h3 class="grp"><span data-l="en">Automation, instrumentation and robotics</span><span data-l="fr">Automatisation, instrumentation et robotique</span></h3>
-    <ul class="built">
-      <li><b data-l="en">Digital twin of a two-tank system</b><b data-l="fr">Jumeau numérique d'un système à deux réservoirs</b><span data-l="en">A nonlinear model from mass balances, linearized in MATLAB, a PID controller, and a digital twin that exchanges measured levels and pump commands with the real bench. With Nour El Houda Oueslati, Nayrouz Saadaoui and Mohamed Zidane.</span><span data-l="fr">Un modèle non linéaire par bilans de masse, linéarisé sous MATLAB, une régulation PID et un jumeau numérique qui échange niveaux mesurés et commandes de pompe avec le banc réel. Avec Nour El Houda Oueslati, Nayrouz Saadaoui et Mohamed Zidane.</span></li>
-      <li><b data-l="en">Autonomous inspection robot</b><b data-l="fr">Robot mobile d'inspection</b><span data-l="en">Mapping and autonomous navigation with ROS 2 and Nav2, tested in Gazebo, an ESP32 linked through micro-ROS, and a PyQt6 supervision screen. More in the journal above.</span><span data-l="fr">Cartographie et navigation autonome sous ROS 2 et Nav2, simulation sous Gazebo, un ESP32 relié par micro-ROS et une interface de supervision PyQt6. Plus de détails dans le parcours plus haut.</span></li>
-    </ul>
+    <article class="case">
+      <p class="case-meta">2026 · INSAT</p>
+      <h4><span data-l="en">Digital twin of a two-tank system</span><span data-l="fr">Jumeau numérique d'un système à deux réservoirs</span></h4>
+      <div class="case-grid">
+        <div class="case-text">
+          <p data-l="en">A <b>nonlinear model</b> built from <b>mass balances</b>, <b>linearized in MATLAB</b> around an operating point, a <b>PID controller</b>, and a <b>two-way digital twin</b> that exchanges <b>measured levels</b> and <b>pump commands</b> with the real bench. With Nour El Houda Oueslati, Nayrouz Saadaoui and Mohamed Zidane.</p><p data-l="fr">Un <b>modèle non linéaire</b> par <b>bilans de masse</b>, <b>linéarisé sous MATLAB</b> autour d'un point de fonctionnement, une <b>régulation PID</b> et un <b>jumeau numérique bidirectionnel</b> qui échange <b>niveaux mesurés</b> et <b>commandes de pompe</b> avec le banc réel. Avec Nour El Houda Oueslati, Nayrouz Saadaoui et Mohamed Zidane.</p>
+          <ol class="flow"><li><i>1</i><b><span data-l="en">Model</span><span data-l="fr">Modéliser</span></b><small>mass balances</small></li><li><i>2</i><b><span data-l="en">Control</span><span data-l="fr">Réguler</span></b><small>PID</small></li><li><i>3</i><b><span data-l="en">Twin</span><span data-l="fr">Jumeler</span></b><small>real bench ↔ model</small></li></ol>
+          <div class="figs"><div><b>2-way</b><span data-l="en">data between bench and model</span><span data-l="fr">échanges banc ↔ modèle</span></div></div>
+          <p class="chips"><span>MATLAB</span><span>LabVIEW</span><span>PID</span><span>Arduino</span></p>
+        </div>
+        <div class="case-imgs n1">
+          <figure><img src="img/proj/twotank.svg" alt="The bench, the data exchange and the level response." loading="lazy"><figcaption><span data-l="en">The bench, the data exchange and the level response.</span><span data-l="fr">Le banc, les échanges et la réponse en niveau.</span></figcaption></figure>
+          <p class="note"><span data-l="en">Redrawn view of the tool, example data.</span><span data-l="fr">Vue redessinée de l'outil, données d'exemple.</span></p>
+        </div>
+      </div>
+    </article>
+    <article class="case">
+      <p class="case-meta">2026 · INSAT</p>
+      <h4><span data-l="en">Autonomous inspection robot</span><span data-l="fr">Robot mobile d'inspection</span></h4>
+      <div class="case-grid">
+        <div class="case-text">
+          <p data-l="en">A mobile robot that <b>maps a factory</b> and <b>moves around it on its own</b>, with <b>ROS 2</b> and <b>Nav2</b>, tested in <b>Gazebo</b>. An <b>ESP32</b> linked through <b>micro-ROS</b> reads the sensors, and a <b>PyQt6</b> screen lets an operator follow it. More photos in the journal above.</p><p data-l="fr">Un robot mobile qui <b>cartographie une usine</b> et <b>s'y déplace seul</b>, sous <b>ROS 2</b> et <b>Nav2</b>, testé dans <b>Gazebo</b>. Un <b>ESP32</b> relié par <b>micro-ROS</b> lit les capteurs, et un écran <b>PyQt6</b> permet de le superviser. Plus de photos dans le parcours plus haut.</p>
+          <ol class="flow"><li><i>1</i><b><span data-l="en">Map</span><span data-l="fr">Cartographier</span></b><small>SLAM</small></li><li><i>2</i><b><span data-l="en">Navigate</span><span data-l="fr">Naviguer</span></b><small>Nav2</small></li><li><i>3</i><b><span data-l="en">Supervise</span><span data-l="fr">Superviser</span></b><small>micro-ROS, PyQt6</small></li></ol>
+          <div class="figs"><div><b>4</b><span data-l="en">people in the team</span><span data-l="fr">personnes dans l'équipe</span></div></div>
+          <p class="chips"><span>ROS 2</span><span>Nav2</span><span>Gazebo</span><span>ESP32</span><span>PyQt6</span></p>
+        </div>
+        <div class="case-imgs n1">
+          <figure><img src="img/proj/robot.svg" alt="SLAM map, planned path and supervision screen." loading="lazy"><figcaption><span data-l="en">SLAM map, planned path and supervision screen.</span><span data-l="fr">Carte SLAM, trajet planifié et supervision.</span></figcaption></figure>
+          <p class="note"><span data-l="en">Redrawn view of the tool, example data.</span><span data-l="fr">Vue redessinée de l'outil, données d'exemple.</span></p>
+        </div>
+      </div>
+    </article>
   </section>
 
   <section class="w two-col">
@@ -385,10 +615,11 @@ blockquote cite{font-style:normal;font-size:14px;color:var(--ink-3)}
     </div>
     <div id="cv">
       <h2 class="sec">CV</h2>
-      <p class="cv-intro" data-l="en">My one-page CV, in French.</p>
-      <p class="cv-intro" data-l="fr">Mon CV en une page.</p>
+      <p class="cv-intro" data-l="en">My one-page CV, in English or French.</p>
+      <p class="cv-intro" data-l="fr">Mon CV en une page, en anglais ou en français.</p>
       <ul class="cvs">
-        <li><a href="CV_Maram_Nouiguez.pdf" target="_blank" rel="noopener"><span data-l="en">Continuous improvement &amp; performance</span><span data-l="fr">Amélioration continue et performance</span></a></li>
+        <li><a href="CV_Maram_Nouiguez_EN.pdf" target="_blank" rel="noopener"><span data-l="en">CV in English</span><span data-l="fr">CV en anglais</span></a></li>
+        <li><a href="CV_Maram_Nouiguez_FR.pdf" target="_blank" rel="noopener"><span data-l="en">CV in French</span><span data-l="fr">CV en français</span></a></li>
       </ul>
     </div>
   </section>
@@ -407,7 +638,7 @@ blockquote cite{font-style:normal;font-size:14px;color:var(--ink-3)}
   </section>
 </main>
 
-<footer class="w foot"><span>Maram Nouiguez, Tunis</span><span data-l="en">All photos are mine, from my LinkedIn posts. This page tells me when someone visits (time and where the link came from, nothing personal).</span><span data-l="fr">Toutes les photos sont les miennes, tirées de mes posts LinkedIn. Cette page me prévient quand quelqu'un la visite (heure et provenance du lien, rien de personnel).</span></footer>
+<footer class="w foot"><span>Maram Nouiguez, Tunis</span></footer>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
 (function(){
